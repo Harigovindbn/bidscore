@@ -1,0 +1,136 @@
+{
+  "note": "Error breakdown with the frozen thresholds. noiseSd is the per-scenario scoring noise (fraction of the scale) known only to the generator.",
+  "thresholds": {
+    "disagreementMethod": "loo",
+    "disagreementThreshold": 0.45,
+    "fragilityPoints": 10
+  },
+  "dev": {
+    "disagreementByNoise": {
+      "noise 0.10-0.14": {
+        "tp": 99,
+        "fp": 59,
+        "fn": 64,
+        "precision": 0.6266,
+        "recall": 0.6074
+      },
+      "noise < 0.10": {
+        "tp": 81,
+        "fp": 13,
+        "fn": 51,
+        "precision": 0.8617,
+        "recall": 0.6136
+      }
+    },
+    "disagreementByPanelSize": {
+      "3 evaluators": {
+        "tp": 87,
+        "fp": 50,
+        "fn": 46,
+        "precision": 0.635,
+        "recall": 0.6541
+      },
+      "4 evaluators": {
+        "tp": 93,
+        "fp": 22,
+        "fn": 69,
+        "precision": 0.8087,
+        "recall": 0.5741
+      }
+    },
+    "disagreementMissedByObservedSpread": {
+      "spread < 0.25": 3,
+      "spread 0.25-0.35": 65,
+      "spread 0.35-threshold": 47
+    },
+    "fragileMissedByObservedMinFlip": {
+      "10-15": 8,
+      "15-25": 6,
+      ">25": 8,
+      "none": 0
+    },
+    "fragileFalseAlarmByObservedMinFlip": {
+      "<5": 15,
+      "5-10": 15
+    },
+    "knockoutMissed": {
+      "total": 70,
+      "trueScoreWithin10pctOfScaleBelowMinimum": 67
+    },
+    "knockoutFalseAlarm": {
+      "total": 21,
+      "trueScoreWithin10pctOfScaleAboveMinimum": 19
+    }
+  },
+  "holdout": {
+    "disagreementByNoise": {
+      "noise 0.10-0.14": {
+        "tp": 46,
+        "fp": 27,
+        "fn": 34,
+        "precision": 0.6301,
+        "recall": 0.575
+      },
+      "noise < 0.10": {
+        "tp": 58,
+        "fp": 3,
+        "fn": 52,
+        "precision": 0.9508,
+        "recall": 0.5273
+      },
+      "noise >= 0.14": {
+        "tp": 62,
+        "fp": 154,
+        "fn": 44,
+        "precision": 0.287,
+        "recall": 0.5849
+      }
+    },
+    "disagreementByPanelSize": {
+      "4 evaluators": {
+        "tp": 55,
+        "fp": 53,
+        "fn": 45,
+        "precision": 0.5093,
+        "recall": 0.55
+      },
+      "5 evaluators": {
+        "tp": 58,
+        "fp": 69,
+        "fn": 45,
+        "precision": 0.4567,
+        "recall": 0.5631
+      },
+      "6 evaluators": {
+        "tp": 53,
+        "fp": 62,
+        "fn": 40,
+        "precision": 0.4609,
+        "recall": 0.5699
+      }
+    },
+    "disagreementMissedByObservedSpread": {
+      "spread < 0.25": 16,
+      "spread 0.25-0.35": 49,
+      "spread 0.35-threshold": 65
+    },
+    "fragileMissedByObservedMinFlip": {
+      "10-15": 6,
+      "15-25": 1,
+      ">25": 3,
+      "none": 1
+    },
+    "fragileFalseAlarmByObservedMinFlip": {
+      "<5": 3,
+      "5-10": 5
+    },
+    "knockoutMissed": {
+      "total": 25,
+      "trueScoreWithin10pctOfScaleBelowMinimum": 24
+    },
+    "knockoutFalseAlarm": {
+      "total": 21,
+      "trueScoreWithin10pctOfScaleAboveMinimum": 21
+    }
+  }
+}

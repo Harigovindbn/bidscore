@@ -1,0 +1,21 @@
+{
+  "frozenAt": "2026-12-06T08:53:53.197Z",
+  "note": "Frozen after tuning on the dev set and before the held-out generator was written. Hashes are sha256 of the file with CRLF normalised to LF.",
+  "thresholds": {
+    "disagreementMethod": "loo",
+    "disagreementThreshold": 0.45,
+    "fragilityPoints": 10
+  },
+  "sha256": {
+    "src/engine.js": "80b570a81c61ff71dc8c01f930a4e37390ba91724ec47222205c2a5eb2f49dc7",
+    "scripts/eval.js": "78d95f6541e2c161113cef161862f739ef3cea12742450128a64d440033045a0",
+    "scripts/lib/evaluate.js": "5b031caaff98a93ca8cd7d6b804feba786a7cf5f1f5b242d9d43b332f454197f",
+    "scripts/lib/truth.js": "d7caf917a6cbe785705d6197c529953cbb1bcc64856704fe16bd48ec186c8e95",
+    "scripts/lib/rng.js": "66642637e8057025314dacd1e253ab9ced144eab0b5a0a72eba7f91be2b75776",
+    "scripts/lib/hash.js": "59e0bba2a98eb583b065ccd71e4cb8a9ee5accaa9316cd5b14e5a0131c75539a",
+    "scripts/generate-dev.js": "59ad8311888e51aa121c7654b3a572936d61aa7c112ee323ad4a1fccf430da33",
+    "data/dev.json": "8f642d9ae1a45a1e395d14e4553156374bd5e5c142a6da0f6e97183b811a2738",
+    "eval/tuning.json": "717bc4236ce05cb724087302efa186060f9682b302e6c6eec61bb58952d5313f",
+    "eval/dev_results.json": "7c23d734ac6f7068543d05d05475b6b6986ba17d23dcf4b00612c571503159cf"
+  }
+}
