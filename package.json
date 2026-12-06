@@ -1,0 +1,16 @@
+{
+  "name": "bidscore",
+  "version": "1.0.0",
+  "description": "In-browser RFP / vendor selection scoring with mandatory requirements, evaluator disagreement and weight-sensitivity analysis.",
+  "license": "MIT",
+  "author": "Harigovind B Nair",
+  "repository": { "type": "git", "url": "https://github.com/Harigovindbn/bidscore.git" },
+  "homepage": "https://harigovindbn.github.io/bidscore/",
+  "main": "src/engine.js",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "eval:check": "node scripts/generate-dev.js --check && node scripts/generate-holdout.js --check && node scripts/eval.js check && node scripts/error-analysis.js --check"
+  }
+}

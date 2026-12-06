@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BidScore - RFP vendor evaluation</title>
+  <meta name="description" content="In-browser vendor selection and RFP evaluation: weighted scoring, mandatory requirements, evaluator disagreement and weight-sensitivity analysis.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">B</span>
+        <div>
+          <div class="brand-name">BidScore</div>
+          <div class="brand-tag">Weighted RFP scoring with consensus and sensitivity checks</div>
+        </div>
+      </div>
+      <nav class="actions no-print" aria-label="File actions">
+        <button type="button" data-action="sample">Load sample</button>
+        <button type="button" data-action="blank">New blank</button>
+        <label class="btn" for="importFile">Import JSON</label>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+        <button type="button" data-action="export-json">Export JSON</button>
+        <button type="button" data-action="export-csv">Export CSV</button>
+        <button type="button" class="primary" data-action="print">Print / PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro card">
+      <div class="field grow">
+        <label for="evTitle">Evaluation</label>
+        <input id="evTitle" type="text" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="evScale">Scoring scale</label>
+        <select id="evScale">
+          <option value="1-5">1 to 5</option>
+          <option value="0-10">0 to 10</option>
+          <option value="0-5">0 to 5</option>
+          <option value="1-10">1 to 10</option>
+        </select>
+      </div>
+      <p class="print-only print-meta" id="printMeta"></p>
+    </section>
+
+    <div id="messages" role="status" aria-live="polite"></div>
+
+    <section id="summary" class="summary" aria-label="Recommendation summary"></section>
+
+    <section class="card">
+      <h2>Ranking</h2>
+      <p class="hint">Weighted total on a 0-100 scale: each criterion's mean score across evaluators, normalised to the scale, times its weight. Vendors failing a mandatory requirement are excluded from winning.</p>
+      <div class="table-wrap"><table id="rankingTable" class="data"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Weight sensitivity</h2>
+      <p class="hint">How far each criterion's weight would have to move (other weights rescaled proportionally) before a different vendor ties the leader, and who leads at &plusmn;10 percentage points.</p>
+      <div class="table-wrap"><table id="sensTable" class="data"></table></div>
+      <div class="whatif no-print">
+        <h3>What if?</h3>
+        <div class="whatif-controls">
+          <div class="field">
+            <label for="wiCriterion">Criterion</label>
+            <select id="wiCriterion"></select>
+          </div>
+          <div class="field grow">
+            <label for="wiWeight">Weight: <strong id="wiWeightOut"></strong></label>
+            <input id="wiWeight" type="range" min="0" max="100" step="0.5">
+          </div>
+        </div>
+        <div id="wiResult" class="whatif-result"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Evaluator disagreement</h2>
+      <p class="hint">For each vendor and criterion: how far the most extreme evaluator sits from the average of the others, as a share of the scale. Flagged cells deserve a consensus discussion before the decision.</p>
+      <div class="controls no-print">
+        <div class="field">
+          <label for="disMethod">Spread measure</label>
+          <select id="disMethod">
+            <option value="loo">Outlier vs rest (default)</option>
+            <option value="range">Range (max - min)</option>
+            <option value="sd">Standard deviation</option>
+          </select>
+        </div>
+        <div class="field grow">
+          <label for="disThreshold">Flag at spread &ge; <strong id="disThresholdOut"></strong> of the scale</label>
+          <input id="disThreshold" type="range" min="0.05" max="1" step="0.05">
+        </div>
+      </div>
+      <div class="table-wrap"><table id="disTable" class="data heat"></table></div>
+      <ul id="disList" class="flag-list"></ul>
+    </section>
+
+    <section class="card no-print editor">
+      <h2>Criteria &amp; weights</h2>
+      <p class="hint">Weights can be any numbers; they are normalised to 100%. A minimum score makes the criterion a knockout: a vendor whose mean score is below it is excluded.</p>
+      <div class="table-wrap"><table id="critTable" class="data edit"></table></div>
+      <button type="button" data-action="add-criterion">+ Add criterion</button>
+    </section>
+
+    <section class="card no-print editor">
+      <h2>Mandatory requirements (pass / fail)</h2>
+      <p class="hint">Any vendor marked Fail or Unconfirmed on a requirement cannot win.</p>
+      <div class="table-wrap"><table id="reqTable" class="data edit"></table></div>
+      <button type="button" data-action="add-requirement">+ Add requirement</button>
+    </section>
+
+    <section class="card no-print editor">
+      <h2>Vendors &amp; evaluators</h2>
+      <div class="two-col">
+        <div>
+          <h3>Vendors</h3>
+          <ul id="vendorList" class="name-list"></ul>
+          <button type="button" data-action="add-vendor">+ Add vendor</button>
+        </div>
+        <div>
+          <h3>Evaluators</h3>
+          <ul id="evaluatorList" class="name-list"></ul>
+          <button type="button" data-action="add-evaluator">+ Add evaluator</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card no-print editor">
+      <h2>Scores</h2>
+      <p class="hint">Pick an evaluator and enter their scores. Leave a cell blank if they did not score it.</p>
+      <div id="evalTabs" class="tabs" role="tablist" aria-label="Evaluator"></div>
+      <div class="table-wrap"><table id="scoreTable" class="data edit"></table></div>
+    </section>
+
+    <section class="print-only" id="appendix"></section>
+
+    <footer class="foot">
+      <p>BidScore runs entirely in your browser; nothing is uploaded. Your last evaluation is kept in this browser's local storage when available.
+        <a href="https://github.com/Harigovindbn/bidscore">Source on GitHub</a> &middot; MIT licence.</p>
+    </footer>
+  </main>
+
+  <script src="src/engine.js"></script>
+  <script src="assets/sample.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
